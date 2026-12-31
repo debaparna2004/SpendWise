@@ -1,56 +1,130 @@
-# Welcome to your Expo app 👋
+# SpendWise – Expense Tracker
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+SpendWise is a personal expense-tracking application built with React Native and TypeScript. It allows users to manage their daily expenses, monitor spending habits and keep track of their monthly budgets through a simple and intuitive interface.
 
-## Get started
+## Features
 
-1. Install dependencies
+- **User Authentication:** Secure sign-up, login and logout using Supabase Auth.
+- **Expense Management:** Add, view, edit and delete expenses.
+- **Expense Categories:** Organize transactions by category.
+- **Expense Filtering:** Filter expenses to view and manage transactions.
+- **Monthly Budgets:** Set monthly budgets and monitor spending.
+- **Backend API:** Express.js REST API for handling expense operations.
+- **User-specific Data:** Authenticated requests and database-level Row Level Security (RLS).
 
-   ```bash
-   npm install
-   ```
+## Tech Stack
 
-2. Start the app
+| Category | Technologies |
+|---|---|
+| Frontend | React Native, TypeScript, Expo |
+| Backend | Node.js, Express.js |
+| Database | Supabase PostgreSQL |
+| Authentication | Supabase Auth, JWT |
+| API Testing | Postman |
+| Version Control | Git, GitHub |
+| Deployment | Render |
 
-   ```bash
-   npx expo start
-   ```
+## Architecture
 
-In the output, you'll find options to open the app in a
+SpendWise follows a client-server architecture.
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+1. The React Native application handles the user interface and user interactions.
+2. Supabase Auth manages user authentication and provides access tokens.
+3. The Express.js backend validates JWT tokens through authentication middleware.
+4. Authenticated API requests interact with Supabase PostgreSQL.
+5. Row Level Security ensures users can access only their own expense records.
 
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+## Project Structure
 
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
+```text
+SpendWise/
+│
+├── src/
+│   ├── app/
+│   ├── components/
+│   ├── context/
+│   └── lib/
+│       └── api.ts
+│
+├── server/
+│   ├── config/
+│   │   └── supabase.js
+│   ├── middleware/
+│   │   └── auth.js
+│   ├── routes/
+│   │   └── expenseRoutes.js
+│   ├── server.js
+│   └── package.json
+│
+├── package.json
+└── README.md
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+## Getting Started
 
-### Other setup steps
+### Prerequisites
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+- Node.js and npm
+- Expo Go
+- A Supabase project
 
-## Learn more
+### 1. Clone the repository
 
-To learn more about developing your project with Expo, look at the following resources:
+```bash
+git clone https://github.com/debaparna2004/SpendWise.git
+cd SpendWise
+```
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+### 2. Configure the frontend
 
-## Join the community
+Create a `.env` file in the project root and add:
 
-Join our community of developers creating universal apps.
+```env
+EXPO_PUBLIC_SUPABASE_URL=your_supabase_url
+EXPO_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
+```
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+### 3. Configure the backend
+
+Navigate to the server directory:
+
+```bash
+cd server
+npm install
+```
+
+Create a `.env` file inside the `server` directory:
+
+```env
+SUPABASE_URL=your_supabase_url
+SUPABASE_ANON_KEY=your_supabase_anon_key
+```
+
+### 4. Start the backend
+
+```bash
+npm run dev
+```
+
+### 5. Start the frontend
+
+Open another terminal in the project root:
+
+```bash
+npx expo start
+```
+
+Scan the QR code using Expo Go to run the application.
+
+## Environment Variables
+
+Keep environment files private. Never commit `.env` files or secret credentials to GitHub.
+
+- GitHub: [@debaparna2004](https://github.com/debaparna2004)
+
+---
+
+## Live Demo
+
+**Backend API:** [https://spendwise-nn35.onrender.com](https://spendwise-nn35.onrender.com)
+
