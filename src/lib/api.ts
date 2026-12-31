@@ -1,3 +1,3 @@
-const API_URL = "http://192.168.1.8:5000";
+const API_URL = "https://spendwise-nn35.onrender.com";
 
 export default API_URL;
