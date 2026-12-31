@@ -100,12 +100,6 @@ npx expo start
 
 Scan the QR code using Expo Go to run the application.
 
-## Environment Variables
-
-Keep environment files private. Never commit `.env` files or secret credentials to GitHub.
-
-- GitHub: [@debaparna2004](https://github.com/debaparna2004)
-
 ---
 
 ## Live Demo
