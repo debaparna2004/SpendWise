@@ -14,7 +14,7 @@ type AuthContextType = {
     session: Session | null;
     user: User | null;
     loading: boolean;
-    signIn: (email: string, password: string) => Promise<void>;
+    signIn: (email: string, password: string) => Promise<string | undefined>;
     signUp: (email: string, password: string) => Promise<void>;
     signOut: () => Promise<void>;
 };
@@ -43,12 +43,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }, []);
 
     const signIn = async (email: string, password: string) => {
-        const { error } = await supabase.auth.signInWithPassword({
+        const { data, error } = await supabase.auth.signInWithPassword({
             email,
             password,
         });
 
         if (error) throw error;
+
+        return data.session?.access_token;
     };
 
     const signUp = async (email: string, password: string) => {

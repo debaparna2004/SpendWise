@@ -8,7 +8,7 @@ import {
 } from "react";
 
 import { Alert } from "react-native";
-import { supabase } from "../lib/supabase";
+import API_URL from "../lib/api";
 import { Expense } from "../types/expense";
 import { useAuth } from "./AuthContext";
 
@@ -32,9 +32,48 @@ export function ExpenseProvider({
     children: ReactNode;
 }) {
     const [expenses, setExpenses] = useState<Expense[]>([]);
-    const { user } = useAuth();
+    const { user, session } = useAuth();
 
-    // Fetch expenses whenever the logged-in user changes
+    // Reusable API request function
+    const apiRequest = async (
+        endpoint: string,
+        options: RequestInit = {}
+    ) => {
+        const token = session?.access_token;
+
+        if (!token) {
+            throw new Error("Authentication required. Please log in again.");
+        }
+
+        const response = await fetch(`${API_URL}${endpoint}`, {
+            ...options,
+            headers: {
+                "Content-Type": "application/json",
+                Authorization: `Bearer ${token}`,
+                ...options.headers,
+            },
+        });
+
+        const responseText = await response.text();
+
+        let data;
+
+        try {
+            data = responseText ? JSON.parse(responseText) : null;
+        } catch {
+            throw new Error(
+                "Backend returned a non-JSON response. Check the API URL and route."
+            );
+        }
+
+        if (!response.ok) {
+            throw new Error(data?.message || "Something went wrong.");
+        }
+
+        return data;
+    };
+
+    // Fetch expenses
     useEffect(() => {
         const loadExpenses = async () => {
             if (!user) {
@@ -43,13 +82,9 @@ export function ExpenseProvider({
             }
 
             try {
-                const { data, error } = await supabase
-                    .from("expenses")
-                    .select("*")
-                    .eq("user_id", user.id)
-                    .order("created_at", { ascending: false });
-
-                if (error) throw error;
+                const data = await apiRequest("/api/expenses", {
+                    method: "GET",
+                });
 
                 setExpenses(data as Expense[]);
             } catch (error: any) {
@@ -59,23 +94,17 @@ export function ExpenseProvider({
         };
 
         loadExpenses();
-    }, [user?.id]);
+    }, [user?.id, session?.access_token]);
 
     // Add expense
     const addExpense = async (expense: Omit<Expense, "id">) => {
         try {
             if (!user) throw new Error("Please log in first.");
 
-            const { data, error } = await supabase
-                .from("expenses")
-                .insert({
-                    ...expense,
-                    user_id: user.id,
-                })
-                .select()
-                .single();
-
-            if (error) throw error;
+            const data = await apiRequest("/api/expenses", {
+                method: "POST",
+                body: JSON.stringify(expense),
+            });
 
             setExpenses((previous) => [data as Expense, ...previous]);
         } catch (error: any) {
@@ -93,19 +122,14 @@ export function ExpenseProvider({
         try {
             if (!user) throw new Error("Please log in first.");
 
-            const { data, error } = await supabase
-                .from("expenses")
-                .update(updatedExpense)
-                .eq("id", id)
-                .eq("user_id", user.id)
-                .select()
-                .single();
-
-            if (error) throw error;
+            const data = await apiRequest(`/api/expenses/${id}`, {
+                method: "PUT",
+                body: JSON.stringify(updatedExpense),
+            });
 
             setExpenses((previous) =>
                 previous.map((expense) =>
-                    expense.id === id ? (data as Expense) : expense
+                    expense.id === id ? (data.expense as Expense) : expense
                 )
             );
         } catch (error: any) {
@@ -120,13 +144,9 @@ export function ExpenseProvider({
         try {
             if (!user) throw new Error("Please log in first.");
 
-            const { error } = await supabase
-                .from("expenses")
-                .delete()
-                .eq("id", id)
-                .eq("user_id", user.id);
-
-            if (error) throw error;
+            await apiRequest(`/api/expenses/${id}`, {
+                method: "DELETE",
+            });
 
             setExpenses((previous) =>
                 previous.filter((expense) => expense.id !== id)
