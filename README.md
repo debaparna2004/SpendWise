@@ -75,16 +75,7 @@ git clone https://github.com/debaparna2004/SpendWise.git
 cd SpendWise
 ```
 
-### 2. Configure the frontend
-
-Create a `.env` file in the project root and add:
-
-```env
-EXPO_PUBLIC_SUPABASE_URL=your_supabase_url
-EXPO_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
-```
-
-### 3. Configure the backend
+### 2. Configure the backend
 
 Navigate to the server directory:
 
@@ -93,20 +84,13 @@ cd server
 npm install
 ```
 
-Create a `.env` file inside the `server` directory:
-
-```env
-SUPABASE_URL=your_supabase_url
-SUPABASE_ANON_KEY=your_supabase_anon_key
-```
-
-### 4. Start the backend
+### 3. Start the backend
 
 ```bash
 npm run dev
 ```
 
-### 5. Start the frontend
+### 4. Start the frontend
 
 Open another terminal in the project root:
 
